@@ -2,7 +2,7 @@
 
 When a health plan member fills an opioid prescription after at least 90 days without one on hand, who is most likely to still be on opioids six months later? This project ranks members by that risk on the day of the fill, using pharmacy claims alone. It uses data from the 2019 Humana/Mays Healthcare Analytics Case Competition.
 
-> **This repository holds code and reports only.** The challenge data was shared under a non-disclosure agreement, so no data, trained model, member-level output or challenge document is included, and `.gitignore` blocks them. The reports contain only aggregate results. Check the agreement before making them public.
+> **This repository holds code and reports only.** The challenge data was shared under a non-disclosure agreement, so no data, trained model, member-level output or challenge document is included, and `.gitignore` blocks them. The reports contain only aggregate results.
 
 ## Executive summary
 
