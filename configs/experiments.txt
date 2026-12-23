@@ -1,0 +1,11 @@
+gru --tag gru
+catboost --tag catboost
+catboost --later-weight 0.5 --tag catboost_with_later
+catboost --groups idx_ --tag catboost_idx
+catboost --groups idx_,opi_ --tag catboost_idx_opi
+catboost --groups idx_,opi_,rx_ --tag catboost_idx_opi_rx
+catboost --groups idx_,opi_,rx_,med_ --tag catboost_idx_opi_rx_med
+logistic --tag logistic
+codes --tag codes
+supply --tag supply
+catboost+gru --tag catboost_gru

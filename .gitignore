@@ -1,0 +1,19 @@
+# Challenge data and anything derived from member records is under NDA: never commit it.
+/data/
+/artifacts/
+*.csv
+*.parquet
+*.duckdb
+*.xlsx
+*.pdf
+*.ipynb
+
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+catboost_info/
+.DS_Store
+.env

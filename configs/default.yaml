@@ -1,0 +1,49 @@
+# Every analytical choice that could reasonably be different lives here.
+paths:
+  raw_dir: data/raw            # override with LTOT_RAW_DIR
+  work_dir: data/processed
+  artifact_dir: artifacts
+
+cohort:
+  naive_gap_days: 90           # no opioid on hand for this long before an anchor
+  outcome_window_days: 180
+  min_covered_days: 162        # 90% of the outcome window
+  max_plausible_supply: 90     # upper bound when a fill's days' supply is blank
+  assumed_supply: 30           # used only to locate later naive episodes
+
+features:
+  max_sequence_events: 256
+
+evaluation:
+  seed: 20191015
+  test_fraction: 0.2
+  folds: 5
+  bootstrap_samples: 1000
+  population_rate: 0.0104      # stated in the challenge data dictionary
+
+models:
+  later_episode_weight: 0      # weight of non-day-0 training episodes; 0 excludes them (no CV gain)
+  blank_supply_share: 0.05     # share of training rows copied with anchor supply blanked
+  catboost:
+    iterations: 900
+    learning_rate: 0.03
+    depth: 6
+    l2_leaf_reg: 8
+    rsm: 0.5
+    thread_count: 4
+  sequence:
+    max_events: 128          # most recent events read by the network
+    embedding_dim: 64
+    hidden_dim: 96
+    epochs: 6
+    batch_size: 128
+    learning_rate: 0.002
+    dropout: 0.3
+    min_token_count: 20
+
+final:
+  # Chosen on cross-validation before the locked test set was scored. Medical claims and calls
+  # added no measurable accuracy, and pharmacy claims are available the moment a fill is paid.
+  experiment: catboost_idx_opi_rx   # its name in experiments.txt
+  model: catboost
+  feature_groups: [idx_, opi_, rx_]

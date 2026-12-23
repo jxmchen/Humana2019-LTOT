@@ -1,0 +1,10 @@
+data
+artifacts
+.venv
+.git
+**/__pycache__
+*.csv
+*.pdf
+*.xlsx
+*.parquet
+*.duckdb
