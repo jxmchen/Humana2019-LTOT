@@ -7,7 +7,7 @@ When a health plan member fills an opioid prescription after at least 90 days wi
 ## Executive summary
 
 - **Risk can be ranked on the day of the fill.** On 2,747 members kept out of model building, the model scores an AUC of 0.918: given one member who went on to long-term use and one who did not, it ranks them correctly 91.8% of the time.
-- **It could make outreach better targeted.** In a real-world population, contacting the riskiest 5% of these members would reach an estimated 52% to 68% of future long-term users, against 29% to 35% when ranking by prescription length. About 1 in 10 people contacted would be a future case.
+- **It could make outreach better targeted.** In a real-world population of members starting opioids after such a gap, contacting the riskiest 5% would reach an estimated 52% to 68% of future long-term users, against 29% to 35% when ranking by prescription length. About 1 in 10 people contacted would be a future case.
 - **Pharmacy claims are nearly enough.** Medical claims add only about 0.002 AUC, so the model can score a member as soon as the prescription is paid.
 - **Next step: a randomised pilot.** The model finds people at risk. Whether contacting them helps, or does harm, is untested.
 
@@ -22,7 +22,7 @@ The full argument is in the [report](docs/report.md). Detailed tables and charts
 
 ## Key findings
 
-"LTOT" is long-term opioid therapy: an opioid on hand for at least 162 of the 180 days after the day-0 fill. Day 0, or the "first fill" below, is a member's first opioid fill from 2016 on that follows 90 days with no opioid on hand. The challenge file deliberately over-represents it (37% of members, against about 1% in reality), so use the rates in this section for comparison only.
+"LTOT" is long-term opioid therapy: an opioid on hand for at least 162 of the 180 days after the day-0 fill. Day 0, or the "first fill" below, is a member's first opioid fill from 2016 on that follows 90 days with no opioid on hand. The challenge file deliberately over-represents LTOT (37% of members, against about 1% in reality), so use the rates in this section for comparison only.
 
 ### 1. Longer first prescriptions go with more long-term use
 
